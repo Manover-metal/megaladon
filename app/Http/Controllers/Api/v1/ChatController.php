@@ -50,6 +50,14 @@ class ChatController extends ApiController
         ));
     }
 
+    public function deleteChat($id)
+    {
+        return $this->result($this->chatService->deleteChat(
+            auth('api')->user(),
+            (int) $id
+        ));
+    }
+
     public function sendMessage(SendMessageRequest $request)
     {
         $data = $request->validated();

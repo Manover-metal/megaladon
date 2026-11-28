@@ -47,6 +47,26 @@ class ChatService extends BaseService
         return $this->ok();
     }
 
+    // Удалить чат «у себя»: он исчезает из списка, старые сообщения больше не
+    // отдаются. Собеседник ничего не замечает; напишет снова — чат вернётся
+    // с новыми сообщениями.
+    public function deleteChat(User $user, int $chatId)
+    {
+        $chat = Chat::find($chatId);
+
+        if (is_null($chat)) {
+            return $this->errNotFound(__('chat.chat_not_found'));
+        }
+
+        if (!$chat->members()->whereKey($user->id)->exists()) {
+            return $this->errFobidden(__('chat.not_a_member'));
+        }
+
+        $this->chatRepo->deleteChatFor($chatId, $user->id);
+
+        return $this->ok(__('chat.chat_deleted'));
+    }
+
     public function chatMessages(User $user, int $chatId, array $params)
     {
         $chat = Chat::find($chatId);
@@ -55,7 +75,11 @@ class ChatService extends BaseService
             return $this->errNotFound(__('chat.chat_not_found'));
         }
 
-        $messages = $this->chatRepo->indexMessages($chatId, $params);
+        $messages = $this->chatRepo->indexMessages(
+            $chatId,
+            $params,
+            $this->chatRepo->hiddenBefore($chatId, $user->id)
+        );
         return $this->resultCollections($messages, ChatPresenter::class, 'messages');
     }
 

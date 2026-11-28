@@ -9,5 +9,7 @@ class ChatUser extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['chat_id', 'user_id'];
+    protected $fillable = ['chat_id', 'user_id', 'deleted_at'];
+
+    protected $casts = ['deleted_at' => 'datetime'];
 }

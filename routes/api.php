@@ -174,6 +174,7 @@ Route::group(['guard' => 'api'], function () {
         Route::post('/send-message', [ChatController::class, 'sendMessage']);
         Route::post('/{id}/read', [ChatController::class, 'markRead']);
         Route::get('/{id}', [ChatController::class, 'getMessages']);
+        Route::delete('/{id}', [ChatController::class, 'deleteChat']);
         Route::put('/edit-message/{id}', [ChatController::class, 'editMessage']);
         Route::delete('/delete-message/{id}', [ChatController::class, 'deleteMessage']);
     });
