@@ -176,7 +176,6 @@ class DemoSeeder extends Seeder
                 'title' => $title,
                 'description' => $desc,
                 'price_max' => $max,
-                'price_recommended' => $rec,
                 'execution_days' => $days,
                 'category_id' => $cats[$cat],
                 'city_id' => $this->cities[$city],

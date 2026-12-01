@@ -29,7 +29,6 @@ class UpdateOrderRequest extends FormRequest
             'title' => ['nullable', 'string', 'max:255'],
             'description' => ['nullable', 'string'],
             'category_id' => ['nullable', 'integer', new LeafCategory(OrderCategory::class)],
-            'price_recommended' => ['nullable'],
             'price_max' => ['nullable'],
             'execution_days' => ['required', 'integer', 'min:1'],
             'city_id' => ['required', 'integer', 'exists:cities,id'],

@@ -26,9 +26,6 @@ class OrderPresenter extends BasePresenter
             // Карточка в ленте показывает бюджет — до сих пор цены были
             // только в detail(). Отдаём числом: форматирование разрядов —
             // дело клиента, ему всё равно нужны свои разделители под язык.
-            'price_recommended' => is_null($this->price_recommended)
-                ? null
-                : (float) $this->price_recommended,
             'price_max' => is_null($this->price_max)
                 ? null
                 : (float) $this->price_max,
@@ -82,9 +79,6 @@ class OrderPresenter extends BasePresenter
             // Столбцы nullable: number_format(null) в PHP 8.1 — deprecation,
             // да и «0.00» вместо пустоты клиенту не нужен.
             'price_max' => is_null($this->price_max) ? null : (float) $this->price_max,
-            'price_recommended' => is_null($this->price_recommended)
-                ? null
-                : (float) $this->price_recommended,
             'execution_days' => $this->execution_days,
             'city' => (new CityPresenter($this->city))->list(),
             'user' => $this->user ? (new UserPresenter($this->user))->short() : null,

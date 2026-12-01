@@ -424,7 +424,7 @@ class Resources
                     'created_at' => 'daterange',
                 ],
                 'fields' => [
-                    'title' => 'text!', 'description' => 'text', 'price_recommended' => 'number', 'price_max' => 'number', 'execution_days' => 'number',
+                    'title' => 'text!', 'description' => 'text', 'price_max' => 'number', 'execution_days' => 'number',
                     'category_id' => 'relation!', 'status' => 'select!', 'user_id' => 'relation!', 'city_id' => 'relation!', 'executor_id' => 'relation',
                 ],
                 'beforeSave' => function (Order $o, array &$data) {
