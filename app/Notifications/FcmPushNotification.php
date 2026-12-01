@@ -34,6 +34,12 @@ class FcmPushNotification extends Notification implements ShouldQueue
     /**
      * Единая точка проверки: уважаем пользовательский флаг и наличие токена.
      */
+    /** Полезная нагрузка (type, order_id, …) — по ней тесты различают пуши. */
+    public function data(): array
+    {
+        return $this->data;
+    }
+
     public function via($notifiable): array
     {
         if (!$notifiable->push_notifications || empty($notifiable->device_token)) {
