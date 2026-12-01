@@ -2,6 +2,7 @@
 
 namespace App\Services\v1;
 
+use App\Support\Phone;
 use GuzzleHttp\Client;
 use GuzzleHttp\Exception\GuzzleException;
 use Illuminate\Support\Facades\Log;
@@ -39,7 +40,7 @@ class SmscService
             return false;
         }
 
-        $phones = $this->normalizePhone($phone);
+        $phones = (string) Phone::normalize($phone);
         if ($phones === '') {
             Log::error(__METHOD__ . ': пустой номер после нормализации, исходный=' . $phone);
             return false;
@@ -118,16 +119,4 @@ class SmscService
         ];
     }
 
-    /**
-     * SMSC принимает номер в международном формате с «+» (без «+» он пытается
-     * угадать код страны сам). В базе телефон лежит как E.164 — валидация во
-     * всех Request'ах требует starts_with:+, — поэтому просто чистим
-     * разделители и возвращаем плюс на место.
-     */
-    private function normalizePhone(string $phone): string
-    {
-        $digits = preg_replace('/\D+/', '', $phone) ?? '';
-
-        return $digits === '' ? '' : '+' . $digits;
-    }
 }
