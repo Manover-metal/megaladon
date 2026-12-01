@@ -169,13 +169,14 @@ class DemoSeeder extends Seeder
                 [6, '7400', '10 дней', 'Готовы изготовить, материал 65Г, закалка 55–60 HRC. Цена за нож.', $unit],
                 [3, '5000', '5–7 рабочих дней', 'Какой материал? На эскизе не хватает размеров фрезеровки рабочей части ножа.', $unit],
             ], 4.5, 'Ножи сделали быстро, твёрдость подтвердили.'],
-        ] as $o) {
+        ] as $i => $o) {
             [$owner, $title, $desc, $cat, $city, $max, $rec, $days, $img, $status, $ei, $hoursAgo, $offers] = $o;
             $order = Order::create([
                 'user_id' => $people[$owner]->id,
                 'title' => $title,
                 'description' => $desc,
-                'price_max' => $max,
+                // Бюджет указывают ~25% заказчиков — как в жизни; остальные ждут цену от исполнителей.
+                'price_max' => $i % 4 === 0 ? $max : null,
                 'execution_days' => $days,
                 'category_id' => $cats[$cat],
                 'city_id' => $this->cities[$city],
