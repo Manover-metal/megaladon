@@ -27,7 +27,7 @@ class CreateOrderRequest extends FormRequest
     {
         return [
             'title' => ['required', 'string', 'max:255'],
-            'description' => ['required', 'string'],
+            'description' => ['nullable', 'string'],
             'category_id' => ['required', 'integer', new LeafCategory(OrderCategory::class)],
             'price_recommended' => ['nullable'],
             'price_max' => ['nullable'],
