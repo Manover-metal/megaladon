@@ -22,6 +22,7 @@ use App\Models\SupportTicket;
 use App\Models\User;
 use App\Models\UserBlock;
 use App\Services\v1\PushService;
+use App\Services\v1\TokenService;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
@@ -141,7 +142,6 @@ class Resources
         return [
             'user' => [
                 'model' => User::class,
-                'delete' => false,
                 'search' => ['name', 'phone', 'email'],
                 'relations' => ['city_id' => $city],
                 'filters' => [
@@ -161,6 +161,14 @@ class Resources
                 ],
                 'action' => function (string $key, User $u, string $input) {
                     $u->isBanned() ? $u->unban() : $u->ban($input ?: null);
+                },
+                // То же, что удаление аккаунта из приложения (UserService::deleteAccount):
+                // soft delete плюс отзыв токенов, чтобы сессии в приложении погасли.
+                'beforeDelete' => function (User $u) {
+                    if ($u->role === 'admin') {
+                        throw new AdminError('Администратора удалить нельзя — сначала смените роль');
+                    }
+                    (new TokenService())->revokeAll($u);
                 },
             ],
 
