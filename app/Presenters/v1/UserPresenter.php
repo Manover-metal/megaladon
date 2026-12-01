@@ -33,7 +33,7 @@ class UserPresenter extends BasePresenter
             'photo_url' => $this->photo_url ? url($this->photo_url) : null,
             'phone' => $this->phone,
             'city' => $this->city ? (new CityPresenter($this->city))->list() : null,
-            'count_orders' => $this->countCompletedOrders(),
+            'count_orders' => $this->countPlacedOrders(),
             'created_at' => $this->created_at,
             // Сюда попадают только неудалённые (иначе 404), но поле оставляем
             // для единообразия с short()/shortAdvert(): клиент разбирает все
@@ -52,7 +52,7 @@ class UserPresenter extends BasePresenter
             'id' => $this->id,
             'name' => $this->name,
             'photo_url' => $this->photo_url ? url($this->photo_url) : null,
-            'count_orders' => $this->countCompletedOrders(),
+            'count_orders' => $this->countPlacedOrders(),
             'is_deleted' => false,
             // 'rating' => $this->rating,
         ] + $this->blockFlags();
@@ -70,7 +70,7 @@ class UserPresenter extends BasePresenter
             // Телефон закрыт, пока между людьми блокировка в любую сторону.
             'phone' => $this->blockedEitherWay() ? null : $this->phone,
             'photo_url' => $this->photo_url ? url($this->photo_url) : null,
-            'count_orders' => $this->countCompletedOrders(),
+            'count_orders' => $this->countPlacedOrders(),
             'is_deleted' => false,
             // 'rating' => $this->rating,
         ] + $this->blockFlags();

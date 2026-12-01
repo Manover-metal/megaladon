@@ -90,6 +90,18 @@ class User extends Authenticatable
         return $this->hasOne(Store::class, 'user_id', 'id');
     }
 
+    /**
+     * Сколько заказов пользователь выставил как заказчик: без модерации и
+     * архива, как в его списке «мои заказы». Это число идёт в UserPresenter;
+     * countCompletedOrders() — про роль исполнителя и идёт в ExecutorPresenter.
+     */
+    public function countPlacedOrders()
+    {
+        return Order::where('user_id', $this->id)
+            ->whereIn('status', Order::LISTED_STATUSES)
+            ->count();
+    }
+
     public function countCompletedOrders()
     {
         // orders.executor_id хранит id исполнителя, а не пользователя.
